@@ -1,118 +1,93 @@
-# 👟 SoleSphere - Premium Sneaker Shop UI
+<div align="right">
 
-![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)
+**English** · [Bahasa Indonesia](README.id.md)
 
----
+</div>
 
-### 📌 1. Project Title & Description
+# SoleSphere: sneaker shop app with order tracking
 
-* **Project Name**: SoleSphere (SneakerShop UI)
-* **Description**: A premium mobile e-commerce application for sneakers, offering a modern shopping experience with a highly aesthetic user interface.
-* **Objective**: To provide a high-quality UI/UX demo for a sneaker shop using Flutter and Provider state management.
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](#tech-stack)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)](#tech-stack)
+[![Provider](https://img.shields.io/badge/Provider-5C6BC0?style=flat-square)](#tech-stack)
 
----
+SoleSphere is a sneaker shop with more than twenty pages. Shoppers browse and search shoes, add them to a cart, check out with an address and payment method, follow the order and manage their profile, favourites and addresses.
 
-### 📌 2. Overview / Background
+**Product form:** a mobile app for Android and iOS. It is a UI study with sample shoes kept in memory, not a store.
 
-* **Background**: Many shopping applications suffer from confusing navigation or rigid designs.
-* **Why this project was created**: To demonstrate that mobile applications can be minimalist yet remain functional and responsive.
-* **Solution**: Combining smooth animations (Hero animations), intuitive navigation, and a complete shopping flow from product selection to order tracking.
+## Table of contents
 
----
+- [Screenshots](#screenshots)
+- [Background](#background)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Tech stack](#tech-stack)
+- [Testing](#testing)
+- [Status](#status)
+- [Getting started](#getting-started)
+- [Author](#author)
 
-### 📌 3. Features
+## Screenshots
 
-* **Shopping Flow**:
-    * 🔍 **Advanced Search**: Find your favorite sneakers with search suggestion features.
-    * 🛒 **Cart Management**: Add/remove items with automatic total price calculation.
-    * 💳 **Checkout Process**: Complete payment flow from address selection to payment method.
-* **User Management**:
-    * 👤 **User Profile**: Manage personal information, address book, and payment methods.
-    * 📦 **Order Tracking**: Monitor real-time shipping status via a visual timeline.
-* **Additional Pages**:
-    * 🔔 Notifications, Settings (Dark Mode toggle), Help & Support, and Privacy Policy.
+|   |
+|---|
+| <img src="flutter_01.png" alt="SoleSphere 1" width="200" /> |
 
----
+## Background
 
-### 📌 4. Tech Stack
+This project rounds out the shopping flow with the account pages that demos usually leave out, such as the address book, payment methods, order history and help, and shares cart state through Provider.
 
-* **Framework**: Flutter (Dart)
-* **State Management**: Provider (ChangeNotifier)
-* **UI Components**: Google Nav Bar, Material Icons
-* **Data Storage**: Local state (Mock data)
+## Features
 
----
+**Shopping**
+- Intro page, home and all shoes with search.
+- Cart and checkout.
+- Order tracking and order history.
 
-### 📌 5. System Architecture
+**Account**
+- Profile and edit profile, favourites and notifications.
+- Address book and payment methods.
+- Help and support, and about pages.
 
-* **Architecture**: Uses the **Provider** pattern to decouple business logic (Models) from the view (Pages).
-* **Structure**: UI component modularization for efficient reusability.
+## Architecture
 
----
-
-### 📌 6. Installation Guide
-
-* **Requirements**: Flutter SDK (latest version), Dart SDK.
-* **Step-by-step**:
-    1. **Clone Repo**:
-       ```bash
-       git clone https://github.com/rizky28eka/SneakerShop-UI.git
-       ```
-    2. **Install Dependencies**:
-       ```bash
-       flutter pub get
-       ```
-    3. **Run Project**:
-       ```bash
-       flutter run
-       ```
-
----
-
-### 📌 7. Usage
-
-* **User Flow**:
-    1. Enter via **Intro Page**.
-    2. Explore products on **Shop Page** or use **Search**.
-    3. View product details and add to **Cart**.
-    4. Go to **Cart** to perform **Checkout**.
-    5. Monitor orders in **Order History** and **Order Tracking**.
-
----
-
-### 📌 8. Folder Structure
-
-```text
-lib/
-├── components/       # Reusable UI widgets (ShoeTile, CartItem, etc.)
-├── models/           # Data models (Shoe) and state logic (Cart Provider)
-├── pages/            # 20+ Main application pages (Shop, Search, Checkout, etc.)
-└── images/           # Product asset images
+```mermaid
+flowchart LR
+    U["User"] --> S["Flutter screens"]
+    S --> W["Shared widgets and theme"]
+    S --> D["Sample data in Dart<br/>no back end"]
 ```
 
----
+## Tech stack
 
-### 📌 9. Roadmap / Future Development
+| Layer | Technology |
+| --- | --- |
+| Language and framework | Flutter, Dart (SDK `>=2.19.3 <3.0.0`) |
+| State management | Provider |
 
-* [ ] Backend Integration (Firebase / Supabase)
-* [ ] Real Authentication System (Login/Register)
-* [ ] Push Notifications for order status updates
-* [ ] Real Payment Gateway integration (Stripe/Midtrans)
+## Testing
 
----
+No project tests yet. The only test is the counter test that `flutter create` generates, and it does not match this app.
 
-### 📌 10. License
+## Status
 
-This project is licensed under the **MIT License**.
+A UI slicing project for practice and portfolio. Screens run on static sample data: there is no back end, real sign-in or payment, and the code is not production ready.
 
----
+## Getting started
 
-### 📌 11. Author / Credits
+### Requirements
 
-* **Rizky Eka** - *Lead Developer*
-* **Contact**: [GitHub](https://github.com/rizky28eka)
+- Flutter 3.7 (Dart SDK `>=2.19.3 <3.0.0`). Flutter 3.10 and newer ship Dart 3, so raise the SDK constraint in `pubspec.yaml` first to build with a current Flutter.
 
----
+### Run
 
-🔥 **Pro Tip**: This application runs best on an iOS Simulator or Android Emulator with high graphics performance to showcase the smooth animations.
+```bash
+git clone https://github.com/Rizky28eka/solesphere.git
+cd solesphere
+flutter pub get
+flutter run
+```
+
+## Author
+
+**Rizky Eka Haryadi**  
+[GitHub](https://github.com/Rizky28eka) · [LinkedIn](https://www.linkedin.com/in/rizky28eka/) · [Portfolio](https://heyeka.io)
